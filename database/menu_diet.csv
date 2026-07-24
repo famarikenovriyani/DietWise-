@@ -1,0 +1,31 @@
+Kategori,Menu,Kalori,Protein,Harga,Jarak,Gambar
+Sarapan,Oatmeal Buah,300,12,18000,1,oatmeal_buah.jpg
+Sarapan,Greek Yogurt,220,15,17000,1,greek_yogurt.jpg
+Sarapan,Roti Gandum Telur,320,18,20000,1.5,roti_gandum_telur.jpg
+Sarapan,Smoothie Bowl,280,10,22000,1.5,smoothie_bowl.jpg
+Sarapan,Bubur Ayam Sehat,340,16,18000,2,bubur_ayam.jpg
+Sarapan,Sandwich Tuna,330,20,25000,2,sandwich_tuna.jpg
+Sarapan,Salad Buah,250,6,15000,1,salad_buah.jpg
+Sarapan,Susu Oat dan Pisang,270,11,16000,1,susu_oat_pisang.jpg
+Sarapan,Granola Yogurt,310,14,23000,1.5,granola_yogurt.jpg
+Sarapan,Telur Rebus dan Alpukat,290,17,21000,1,telur_alpukat.jpg
+Makan Siang,Nasi Merah Ayam Panggang,480,35,30000,2,nasi_merah_ayam.jpg
+Makan Siang,Chicken Steak,500,40,35000,3,chicken_steak.jpg
+Makan Siang,Ikan Bakar Sayur,450,36,32000,2.5,ikan_bakar.jpg
+Makan Siang,Sup Ayam,380,26,23000,1.5,sup_ayam.jpg
+Makan Siang,Tempe Panggang,320,18,16000,2,tempe_panggang.jpg
+Makan Siang,Dada Ayam Brokoli,420,38,33000,2,dada_ayam_brokoli.jpg
+Makan Siang,Nasi Merah Ikan Tuna,460,34,31000,2,nasi_tuna.jpg
+Makan Siang,Beef Teriyaki Sehat,510,39,36000,3,beef_teriyaki.jpg
+Makan Siang,Gado-Gado,390,20,22000,2,gado_gado.jpg
+Makan Siang,Soto Ayam Sehat,410,28,24000,1.5,soto_ayam.jpg
+Makan Malam,Salad Ayam,350,30,25000,2,salad_ayam.jpg
+Makan Malam,Wrap Tuna,400,28,27000,2.5,wrap_tuna.jpg
+Makan Malam,Salad Sayur,230,8,17000,1,salad_sayur.jpg
+Makan Malam,Salmon Panggang,430,37,40000,3,salmon_panggang.jpg
+Makan Malam,Sup Sayur,210,9,15000,1,sup_sayur.jpg
+Makan Malam,Tumis Tahu Brokoli,300,19,18000,1.5,tumis_tahu_brokoli.jpg
+Makan Malam,Dada Ayam Kukus,340,33,28000,2,ayam_kukus.jpg
+Makan Malam,Capcay Sehat,290,15,19000,1.5,capcay.jpg
+Makan Malam,Telur Dadar Sayur,310,22,17000,1,telur_dadar_sayur.jpg
+Makan Malam,Sup Jamur Ayam,330,24,22000,1.5,sup_jamur_ayam.jpg

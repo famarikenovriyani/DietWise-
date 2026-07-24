@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+DietWise
+
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            DietWise 🥗
+        </h1>
+
+        <h2>
+            Rekomendasi Menu Diet Sehat
+            untuk Mahasiswa
+        </h2>
+
+        <p>
+            Sistem rekomendasi makanan sehat berbasis 
+            metode Weighted Product untuk membantu memilih 
+            menu diet sesuai kebutuhan pengguna.
+        </p>
+
+        <a href="/form" class="btn-start">
+            Mulai Sekarang
+        </a>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img src="{{ url_for('static', filename='images/healthy-food.png') }}">
+
+    </div>
+
+</section>
+
+<!-- ======================== -->
+
+<section class="fitur">
+
+    <h2>
+
+        Mengapa Memilih DietWise?
+
+    </h2>
+
+    <div class="card-container">
+
+        <div class="card">
+
+            <h3>🥗 Menu Sehat</h3>
+
+            <p>
+
+                Menampilkan rekomendasi makanan sehat berdasarkan kebutuhan kalori.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>⚖️ BMI</h3>
+
+            <p>
+
+                Menghitung Body Mass Index secara otomatis.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>🔥 Kalori</h3>
+
+            <p>
+
+                Menghitung kebutuhan kalori harian berdasarkan aktivitas.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>📊 Weighted Product</h3>
+
+            <p>
+
+                Menggunakan metode SPK Weighted Product untuk menentukan menu terbaik.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ======================== -->
+
+<section class="about-home">
+
+    <div class="about-text">
+
+        <h2>
+
+            Apa itu DietWise?
+
+        </h2>
+
+        <p>
+
+            DietWise merupakan website Sistem Pendukung Keputusan berbasis Python Flask
+
+            yang membantu pengguna memperoleh rekomendasi menu diet sehat secara cepat
+
+            berdasarkan BMI, kebutuhan kalori, serta metode Weighted Product.
+
+        </p>
+
+        <a href="/about" class="btn2">
+
+            Pelajari Lebih Lanjut
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ======================== -->
+
+<section class="cta">
+
+    <h2>
+
+        Siap Memulai Hidup Sehat?
+
+    </h2>
+
+    <p>
+
+        Isi data tubuhmu dan dapatkan rekomendasi menu terbaik.
+
+    </p>
+
+    <a href="/form" class="btn">
+
+        Mulai Diet
+
+    </a>
+
+</section>
+
+{% endblock %}

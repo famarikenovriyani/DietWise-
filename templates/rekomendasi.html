@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+
+{% block title %}
+Hasil Rekomendasi DietWise
+{% endblock %}
+
+{% block content %}
+
+<section class="hasil">
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="hasil-header">
+
+        <h1>
+            🍽️ Hasil Rekomendasi DietWise
+        </h1>
+
+        <p>
+            Halo <b>{{ nama }}</b>, berikut hasil rekomendasi menu diet terbaik berdasarkan
+            metode <b>Weighted Product</b>.
+        </p>
+
+    </div>
+
+    <!-- INFO USER -->
+    <div class="info-box">
+
+        <div class="info-card">
+            <h3>BMI</h3>
+            <h2>{{ bmi }}</h2>
+        </div>
+
+        <div class="info-card">
+            <h3>Kategori</h3>
+            <h2>{{ kategori }}</h2>
+        </div>
+
+        <div class="info-card">
+            <h3>Kebutuhan Kalori</h3>
+            <h2>{{ kalori }} kcal</h2>
+        </div>
+
+    </div>
+
+    <!-- ============================= -->
+    <!-- MENU HARIAN -->
+    <!-- ============================= -->
+
+    <h2 class="top-title">
+        🍽️ Rekomendasi Menu Harian
+    </h2>
+
+    <div class="top-menu">
+
+        <!-- SARAPAN -->
+        <div class="menu-card">
+
+            <span class="badge gold">
+                🍞 Sarapan
+            </span>
+
+            <img src="{{ url_for('static', filename=sarapan.gambar) }}">
+
+            <h3>{{ sarapan.nama }}</h3>
+
+            <p>🔥 {{ sarapan.kalori }} kcal</p>
+
+            <p>🥩 Protein : {{ sarapan.protein }} g</p>
+
+            <p>🥑 Lemak : {{ sarapan.lemak }} g</p>
+
+            <p>🍚 Karbo : {{ sarapan.karbo }} g</p>
+
+            <h2>
+            {% if sarapan %}
+                {{ "%.6f"|format(sarapan.nilai) }}
+            {% else %}
+               Tidak tersedia
+            {% endif %}
+            </h2>
+
+        </div>
+
+
+        <!-- MAKAN SIANG -->
+        <div class="menu-card">
+
+            <span class="badge silver">
+                🍗 Makan Siang
+            </span>
+
+         <img src="{{ url_for('static', filename=siang.gambar) }}">
+            <h3>{{ siang.nama }}</h3>
+
+            <p>🔥 {{ siang.kalori }} kcal</p>
+
+            <p>🥩 Protein : {{ siang.protein }} g</p>
+
+            <p>🥑 Lemak : {{ siang.lemak }} g</p>
+
+            <p>🍚 Karbo : {{ siang.karbo }} g</p>
+
+            <h2>
+            {% if siang %}
+                WP : {{ "%.6f"|format(siang.nilai) }}
+            {% else %}
+                WP : Tidak tersedia
+            {% endif %}
+            </h2>
+
+        </div>
+
+
+        <!-- MAKAN MALAM -->
+        <div class="menu-card">
+
+            <span class="badge bronze">
+                🥗 Makan Malam
+            </span>
+
+            <img src="{{ url_for('static', filename=malam.gambar) }}">
+
+            <h3>{{ malam.nama }}</h3>
+
+            <p>🔥 {{ malam.kalori }} kcal</p>
+
+            <p>🥩 Protein : {{ malam.protein }} g</p>
+
+            <p>🥑 Lemak : {{ malam.lemak }} g</p>
+
+            <p>🍚 Karbo : {{ malam.karbo }} g</p>
+
+            <h2>
+            {% if malam %}
+                {{ "%.6f"|format(malam.nilai) }}
+            {% else %}
+                 Tidak tersedia
+            {% endif %}
+            </h2>
+
+        </div>
+
+    </div>
+    <!-- ===========================
+     ANALISIS HASIL
+=========================== -->
+
+<div class="hasil-box">
+
+    <h2>📌 Analisis Hasil Rekomendasi</h2>
+
+    <p>
+        Berdasarkan data yang telah dimasukkan, sistem menghitung
+        <b>BMI</b>, <b>BMR</b>, kebutuhan kalori harian, kemudian
+        melakukan proses perangkingan menggunakan metode
+        <b>Weighted Product (WP)</b>.
+
+        Sistem merekomendasikan
+        <b>{{ sarapan.nama }}</b> sebagai menu sarapan,
+        <b>{{ siang.nama }}</b> sebagai menu makan siang,
+        dan
+        <b>{{ malam.nama }}</b> sebagai menu makan malam
+        karena memperoleh nilai Weighted Product tertinggi
+        pada masing-masing kategori.
+    </p>
+
+</div>
+
+<!-- ===========================
+     TIPS DIET
+=========================== -->
+
+<div class="tips-box">
+
+    <h2>💡 Tips Diet</h2>
+
+    <p>
+
+        {{ tips }}
+
+    </p>
+
+</div>
+
+
+    <h2 class="top-title">
+        📊 Grafik Nilai Weighted Product
+    </h2>
+
+    <div class="chart-container">
+
+        <canvas id="wpChart"></canvas>
+
+    </div>
+
+    <!-- ============================= -->
+    <!-- TABEL RANKING -->
+    <!-- ============================= -->
+
+    <h2 class="judul-tabel">
+
+        📋 Ranking Semua Menu
+
+    </h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Rank</th>
+
+                <th>Gambar</th>
+
+                <th>Menu</th>
+
+                <th>Kalori</th>
+
+                <th>Protein</th>
+
+                <th>Lemak</th>
+
+                <th>Karbo</th>
+
+                <th>Nilai WP</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for menu in rekomendasi %}
+
+        <tr>
+
+            <td>{{ loop.index }}</td>
+
+            <td>
+
+                <img
+                src="{{ url_for('static', filename=menu.gambar) }}"
+                width="80">
+
+            </td>
+
+            <td>{{ menu.nama }}</td>
+
+            <td>{{ menu.kalori }} kcal</td>
+
+            <td>{{ menu.protein }} g</td>
+
+            <td>{{ menu.lemak }} g</td>
+
+            <td>{{ menu.karbo }} g</td>
+
+            <td>{{ "%.6f"|format(menu.nilai) }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <div class="btn-area">
+
+        <a href="/form" class="btn">
+
+            🔄 Hitung Lagi
+
+        </a>
+
+        <a href="/" class="btn2">
+
+            🏠 Home
+
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const namaMenu = [
+{% for menu in rekomendasi[:5] %}
+"{{ menu.nama }}",
+{% endfor %}
+];
+
+const nilaiMenu = [
+{% for menu in rekomendasi[:5] %}
+{{ menu.nilai }},
+{% endfor %}
+];
+
+const warna = [
+"#4CAF50",
+"#2196F3",
+"#FFC107",
+"#FF5722",
+"#9C27B0"
+];
+
+new Chart(
+    document.getElementById("wpChart"),
+    {
+
+        type: "bar",
+
+        data: {
+
+            labels: namaMenu,
+
+            datasets: [{
+
+                label: "Nilai Weighted Product",
+
+                data: nilaiMenu,
+
+                backgroundColor: warna,
+
+                borderRadius: 12,
+
+                borderWidth: 1
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                },
+
+                title: {
+
+                    display: true,
+
+                    text: "Top 5 Menu Diet Terbaik"
+
+                }
+
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+</script>
+
+{% endblock %}
